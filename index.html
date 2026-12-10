@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCampus · Comunidad Universitaria Sostenible</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de navegación superior minimalista (30% Celeste + 60% Blanco) -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-logo" data-nav="menu" aria-label="Ir al menú principal">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="brand-name-display">EcoCampus</span>
+        </button>
+        <button type="button" id="btn-edit-brand" class="btn-link-subtle" title="Cambiar nombre de la iniciativa">
+          Editar nombre
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-nav="menu">Menú</button>
+        <button type="button" class="nav-btn" data-nav="seg1">1. Rutas</button>
+        <button type="button" class="nav-btn" data-nav="seg2">2. Hábitos</button>
+        <button type="button" class="nav-btn" data-nav="seg3">3. Datos</button>
+        <button type="button" id="btn-open-reservations" class="nav-btn nav-reservations">
+          Reservas (<span id="reservations-count">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notificación global de estado del sistema (Visibilidad del estado) -->
+  <div id="system-toast" class="system-toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="container main-content">
+    <!-- =========================================================
+         VENTANA 0: MENÚ PRINCIPAL
+    ========================================================== -->
+    <section id="view-menu" class="view-section active" aria-labelledby="menu-title">
+      <div class="hero-card">
+        <span class="pill-celeste">Comunidad Universitaria Sostenible</span>
+        <h1 id="menu-title">Reduce tu huella ambiental en el campus</h1>
+        <p class="hero-subtitle">
+          Selecciona tu perfil o actividad actual. Cada módulo está adaptado a tu contexto de uso, con reservas rápidas y asistencia inteligente opcional.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Tarjeta Segmento 1 -->
+        <article class="menu-card">
+          <div class="menu-card-header">
+            <span class="segment-tag">Segmento 1 · En movimiento</span>
+            <h2>Rutas y Transporte</h2>
+          </div>
+          <p>
+            Compara rutas en auto, moto, bus, bicicleta o a pie. Revisa el impacto ambiental, puntos seguros, parqueos y reserva espacios de descanso o emergencia con lectura ampliada.
+          </p>
+          <ul class="mini-checklist">
+            <li>Tipografía ampliada para lectura en desplazamiento</li>
+            <li>Puntos seguros y reserva de parqueo</li>
+            <li>Asistente IA por seguridad o tiempo</li>
+          </ul>
+          <button type="button" class="btn-green btn-block" data-nav="seg1">
+            Entrar a Rutas
+          </button>
+        </article>
+
+        <!-- Tarjeta Segmento 2 -->
+        <article class="menu-card">
+          <div class="menu-card-header">
+            <span class="segment-tag">Segmento 2 · Acción diaria</span>
+            <h2>Rutinas y Hábitos</h2>
+          </div>
+          <p>
+            Explora, crea y reserva cupos en rutinas ecológicas universitarias apoyadas con imágenes referenciales claras y seguimiento personal.
+          </p>
+          <ul class="mini-checklist">
+            <li>Guías visuales con imágenes referenciales</li>
+            <li>Filtros por categoría, frecuencia e impacto</li>
+            <li>Asistente IA con sugerencias personalizadas</li>
+          </ul>
+          <button type="button" class="btn-green btn-block" data-nav="seg2">
+            Entrar a Hábitos
+          </button>
+        </article>
+
+        <!-- Tarjeta Segmento 3 -->
+        <article class="menu-card">
+          <div class="menu-card-header">
+            <span class="segment-tag">Segmento 3 · Análisis</span>
+            <h2>Consulta de Datos</h2>
+          </div>
+          <p>
+            Consulta métricas de daño e impacto ambiental por ruta o actividad. Toca cualquier palabra clave para descubrir su significado al instante.
+          </p>
+          <ul class="mini-checklist">
+            <li>Palabras clave interactivas con definición</li>
+            <li>Comparativa de impacto ambiental</li>
+            <li>Asistente IA con guía paso a paso</li>
+          </ul>
+          <button type="button" class="btn-green btn-block" data-nav="seg3">
+            Entrar a Datos
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VENTANA 1: SEGMENTO 1 - RUTAS Y MOVILIDAD (LETRA GRANDE)
+    ========================================================== -->
+    <section id="view-segment-1" class="view-section motion-mode" aria-labelledby="seg1-title" hidden>
+      <div class="section-header-bar">
+        <div>
+          <span class="pill-celeste">Modo en movimiento · Lectura ampliada</span>
+          <h1 id="seg1-title">Rutas, Impacto y Puntos Seguros</h1>
+        </div>
+        <button type="button" class="btn-secondary" data-nav="menu">← Volver al Menú</button>
+      </div>
+
+      <!-- Chatbot IA Segmento 1 -->
+      <aside class="ai-box" aria-label="Asistente IA de rutas">
+        <div class="ai-header">
+          <span class="ai-badge">IA Simulada · Optimizador de Ruta</span>
+          <span class="ai-control-note">Control humano activo</span>
+        </div>
+        <p class="ai-prompt-text">
+          ¿Qué priorizas hoy para tu traslado al campus?
+        </p>
+        <div class="ai-controls-row">
+          <button type="button" class="btn-celeste" id="ai-route-safety">Priorizar Seguridad</button>
+          <button type="button" class="btn-celeste" id="ai-route-time">Priorizar Tiempo</button>
+          <button type="button" class="btn-outline" id="ai-route-reset">Elegir manualmente</button>
+        </div>
+        <div id="ai-route-output" class="ai-output" hidden></div>
+      </aside>
+
+      <!-- Clasificación múltiple (Filtros grandes para uso en movimiento) -->
+      <div class="filter-panel" role="region" aria-label="Filtros de rutas">
+        <div class="filter-grid">
+          <div class="field-group">
+            <label for="filter-transport">Medio de transporte</label>
+            <select id="filter-transport">
+              <option value="todos">Todos los medios</option>
+              <option value="A pie">A pie (0 emisiones)</option>
+              <option value="Bicicleta">Bicicleta (0 emisiones)</option>
+              <option value="Bus">Bus universitario / público</option>
+              <option value="Moto">Moto</option>
+              <option value="Auto">Auto particular</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-route-impact">Nivel de daño ambiental</label>
+            <select id="filter-route-impact">
+              <option value="todos">Todos los niveles</option>
+              <option value="Nulo">Nulo (0 g CO₂/km)</option>
+              <option value="Bajo">Bajo</option>
+              <option value="Moderado">Moderado</option>
+              <option value="Alto">Alto</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filter-route-facility">Servicios en ruta</label>
+            <select id="filter-route-facility">
+              <option value="todos">Todos los puntos</option>
+              <option value="Parqueo">Con parqueo seguro</option>
+              <option value="Descanso">Con punto de descanso / emergencia</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de rutas -->
+      <div id="routes-list" class="cards-stack"></div>
+
+      <!-- Formulario de Reserva de Parqueo / Punto Seguro con Prevención de Errores -->
+      <div class="form-card" id="route-reservation-box">
+        <h2>Reservar Parqueo o Punto de Descanso en Ruta</h2>
+        <p class="form-helper">Completa todos los campos obligatorios antes de confirmar tu reserva.</p>
+
+        <form id="form-route-reserve" novalidate>
+          <div class="form-grid-2">
+            <div class="field-group" id="fg-res-route">
+              <label for="res-route-select">Ruta seleccionada *</label>
+              <select id="res-route-select" required>
+                <option value="">-- Selecciona una ruta --</option>
+              </select>
+              <span class="error-text" id="err-res-route"></span>
+            </div>
+
+            <div class="field-group" id="fg-res-stop">
+              <label for="res-stop-select">Punto seguro / Parqueo *</label>
+              <select id="res-stop-select" required>
+                <option value="">-- Primero elige o selecciona punto --</option>
+                <option value="Ciclovía Norte - Parqueo Vigilado">Ciclovía Norte - Parqueo Vigilado</option>
+                <option value="Estación Central - Bahía Segura y Descanso">Estación Central - Bahía Segura y Descanso</option>
+                <option value="Puerta 3 Campus - Estacionamiento Eco">Puerta 3 Campus - Estacionamiento Eco</option>
+                <option value="Módulo Médico Sur - Punto de Emergencia">Módulo Médico Sur - Punto de Emergencia</option>
+              </select>
+              <span class="error-text" id="err-res-stop"></span>
+            </div>
+
+            <div class="field-group" id="fg-res-code">
+              <label for="res-user-code">Código universitario *</label>
+              <input type="text" id="res-user-code" placeholder="Ej. U20261045" required />
+              <span class="error-text" id="err-res-code"></span>
+            </div>
+
+            <div class="field-group" id="fg-res-time">
+              <label for="res-time-slot">Franja horaria *</label>
+              <select id="res-time-slot" required>
+                <option value="">-- Selecciona horario --</option>
+                <option value="07:00 - 09:00">07:00 - 09:00</option>
+                <option value="09:00 - 13:00">09:00 - 13:00</option>
+                <option value="13:00 - 17:00">13:00 - 17:00</option>
+                <option value="17:00 - 21:00">17:00 - 21:00</option>
+              </select>
+              <span class="error-text" id="err-res-time"></span>
+            </div>
+          </div>
+
+          <div id="route-form-alert" class="form-error-banner" role="alert" hidden>
+            Faltan datos obligatorios. Revisa los campos marcados en rojo para continuar.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-green">Confirmar Reserva</button>
+            <button type="button" id="btn-clear-route-form" class="btn-outline">Limpiar campos</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VENTANA 2: SEGMENTO 2 - RUTINAS Y HÁBITOS (CON IMÁGENES)
+    ========================================================== -->
+    <section id="view-segment-2" class="view-section" aria-labelledby="seg2-title" hidden>
+      <div class="section-header-bar">
+        <div>
+          <span class="pill-celeste">Acción cotidiana · Guías visuales</span>
+          <h1 id="seg2-title">Rutinas y Hábitos Ambientales</h1>
+        </div>
+        <button type="button" class="btn-secondary" data-nav="menu">← Volver al Menú</button>
+      </div>
+
+      <!-- Chatbot IA Segmento 2 -->
+      <aside class="ai-box" aria-label="Asistente IA de hábitos">
+        <div class="ai-header">
+          <span class="ai-badge">IA Simulada · Recomendador de Hábitos</span>
+          <span class="ai-control-note">Sugerencia editable por el usuario</span>
+        </div>
+        <div class="ai-inline-form">
+          <div class="field-group">
+            <label for="ai-habit-role">Tu perfil universitario</label>
+            <select id="ai-habit-role">
+              <option value="Estudiante">Estudiante</option>
+              <option value="Docente">Docente / Investigador</option>
+              <option value="Administrativo">Personal Administrativo</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="ai-habit-goal">Enfoque principal</label>
+            <select id="ai-habit-goal">
+              <option value="Residuos">Reducir plásticos y residuos</option>
+              <option value="Movilidad">Movilidad limpia</option>
+              <option value="Energía">Ahorro de energía y agua</option>
+            </select>
+          </div>
+          <button type="button" class="btn-celeste" id="btn-ai-suggest-habit">Sugerir hábito</button>
+        </div>
+        <div id="ai-habit-output" class="ai-output" hidden></div>
+      </aside>
+
+      <!-- Filtros múltiples de hábitos -->
+      <div class="filter-panel" role="region" aria-label="Filtros de hábitos">
+        <div class="filter-grid">
+          <div class="field-group">
+            <label for="filter-habit-cat">Categoría ambiental</label>
+            <select id="filter-habit-cat">
+              <option value="todas">Todas las categorías</option>
+              <option value="Residuos">Residuos y Reciclaje</option>
+              <option value="Movilidad">Movilidad Sostenible</option>
+              <option value="Energía">Energía y Agua</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-habit-freq">Frecuencia</label>
+            <select id="filter-habit-freq">
+              <option value="todas">Todas las frecuencias</option>
+              <option value="Diaria">Diaria</option>
+              <option value="Semanal">Semanal</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-habit-status">Estado</label>
+            <select id="filter-habit-status">
+              <option value="todos">Todos</option>
+              <option value="adoptado">En mi rutina activa</option>
+              <option value="disponible">Disponibles</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Hábitos con imágenes referenciales -->
+      <div id="habits-grid" class="habits-grid"></div>
+
+      <!-- Formulario para Crear Nueva Rutina o Reservar Taller Ambiental -->
+      <div class="form-card">
+        <h2>Crear Rutina Personalizada o Reservar Actividad Grupal</h2>
+        <p class="form-helper">Todos los campos marcados con (*) son obligatorios para evitar registros incompletos.</p>
+
+        <form id="form-new-habit" novalidate>
+          <div class="form-grid-2">
+            <div class="field-group" id="fg-habit-name">
+              <label for="new-habit-name">Nombre del hábito o rutina *</label>
+              <input type="text" id="new-habit-name" placeholder="Ej. Uso de botella reutilizable en clases" required />
+              <span class="error-text" id="err-habit-name"></span>
+            </div>
+
+            <div class="field-group" id="fg-habit-cat">
+              <label for="new-habit-cat">Categoría *</label>
+              <select id="new-habit-cat" required>
+                <option value="">-- Selecciona categoría --</option>
+                <option value="Residuos">Residuos</option>
+                <option value="Movilidad">Movilidad</option>
+                <option value="Energía">Energía</option>
+              </select>
+              <span class="error-text" id="err-habit-cat"></span>
+            </div>
+
+            <div class="field-group" id="fg-habit-freq">
+              <label for="new-habit-freq">Frecuencia *</label>
+              <select id="new-habit-freq" required>
+                <option value="">-- Selecciona frecuencia --</option>
+                <option value="Diaria">Diaria</option>
+                <option value="Semanal">Semanal</option>
+              </select>
+              <span class="error-text" id="err-habit-freq"></span>
+            </div>
+
+            <div class="field-group" id="fg-habit-schedule">
+              <label for="new-habit-schedule">Horario / Meta en campus *</label>
+              <input type="text" id="new-habit-schedule" placeholder="Ej. Lunes a viernes · Pabellón B" required />
+              <span class="error-text" id="err-habit-schedule"></span>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="new-habit-reserve-slot" />
+            <label for="new-habit-reserve-slot">Reservar también cupo en punto de seguimiento/taller del campus</label>
+          </div>
+
+          <div id="habit-form-alert" class="form-error-banner" role="alert" hidden>
+            Por favor completa los campos obligatorios resaltados en rojo.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-green">Guardar Rutina</button>
+            <button type="button" id="btn-clear-habit-form" class="btn-outline">Cancelar / Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VENTANA 3: SEGMENTO 3 - CONSULTA DE DATOS Y PALABRAS CLAVE
+    ========================================================== -->
+    <section id="view-segment-3" class="view-section" aria-labelledby="seg3-title" hidden>
+      <div class="section-header-bar">
+        <div>
+          <span class="pill-celeste">Transparencia e indicadores · Glosario interactivo</span>
+          <h1 id="seg3-title">Consulta de Datos e Impacto Ambiental</h1>
+        </div>
+        <button type="button" class="btn-secondary" data-nav="menu">← Volver al Menú</button>
+      </div>
+
+      <!-- Chatbot IA Segmento 3: Guía paso a paso -->
+      <aside class="ai-box" aria-label="Asistente IA guía de consulta">
+        <div class="ai-header">
+          <span class="ai-badge">IA Simulada · Guía Paso a Paso de Consulta</span>
+          <span class="ai-control-note">Asistencia interactiva</span>
+        </div>
+        <p class="ai-prompt-text" id="ai-guide-intro">
+          ¿Necesitas ayuda para consultar el impacto de una actividad o ruta? Sigue los 3 pasos guiados.
+        </p>
+        <div id="ai-guide-step-box" class="ai-output">
+          <strong id="ai-step-title">Paso 1 de 3: Selecciona el tipo de registro</strong>
+          <p id="ai-step-desc">Elige si deseas analizar datos de Rutas de transporte o de Hábitos universitarios.</p>
+          <div class="ai-controls-row">
+            <button type="button" class="btn-green" id="btn-ai-apply-step">Aplicar este paso</button>
+            <button type="button" class="btn-celeste" id="btn-ai-next-step">Siguiente paso →</button>
+            <button type="button" class="btn-outline" id="btn-ai-reset-step">Reiniciar guía</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Palabras clave interactivas (Revelación progresiva) -->
+      <div class="keywords-bar" role="region" aria-label="Palabras clave interactivas">
+        <span class="keywords-label">Palabras clave (presiona para ver su significado):</span>
+        <div class="keywords-chips" id="keywords-chips">
+          <button type="button" class="kw-chip" data-kw="huella">Huella de Carbono</button>
+          <button type="button" class="kw-chip" data-kw="co2e">CO₂e</button>
+          <button type="button" class="kw-chip" data-kw="dano">Índice de Daño Ambiental</button>
+          <button type="button" class="kw-chip" data-kw="activa">Movilidad Activa</button>
+          <button type="button" class="kw-chip" data-kw="seguro">Punto Seguro</button>
+        </div>
+        <div id="keyword-definition-box" class="keyword-popover" role="region" aria-live="polite" hidden>
+          <div class="keyword-popover-header">
+            <strong id="kw-def-title"></strong>
+            <button type="button" id="btn-close-kw" class="btn-link-subtle" aria-label="Cerrar definición">Cerrar ✕</button>
+          </div>
+          <p id="kw-def-text"></p>
+        </div>
+      </div>
+
+      <!-- Formulario de Consulta con Validación (Prevención de errores) -->
+      <div class="form-card">
+        <h2>Parámetros de Consulta</h2>
+        <form id="form-data-query" novalidate>
+          <div class="filter-grid">
+            <div class="field-group" id="fg-query-type">
+              <label for="query-type">Tipo de origen *</label>
+              <select id="query-type" required>
+                <option value="todos">Todos (Rutas y Hábitos)</option>
+                <option value="Ruta">Solo Rutas de Transporte</option>
+                <option value="Hábito">Solo Hábitos y Rutinas</option>
+              </select>
+              <span class="error-text" id="err-query-type"></span>
+            </div>
+
+            <div class="field-group" id="fg-query-metric">
+              <label for="query-metric">Indicador a consultar *</label>
+              <select id="query-metric" required>
+                <option value="">-- Selecciona indicador --</option>
+                <option value="impacto">Impacto / Emisión de CO₂e</option>
+                <option value="ahorro">Ahorro Ambiental Estimado</option>
+                <option value="riesgo">Nivel de Daño Ambiental</option>
+              </select>
+              <span class="error-text" id="err-query-metric"></span>
+            </div>
+
+            <div class="field-group" id="fg-query-search">
+              <label for="query-search">Palabra clave o actividad (opcional)</label>
+              <input type="text" id="query-search" placeholder="Ej. Bicicleta, Auto, Reciclaje..." />
+              <span class="error-text" id="err-query-search"></span>
+            </div>
+          </div>
+
+          <div id="query-form-alert" class="form-error-banner" role="alert" hidden>
+            Selecciona un indicador válido antes de ejecutar la consulta.
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-green">Ejecutar Consulta</button>
+            <button type="button" id="btn-reset-query" class="btn-outline">Mostrar todos los datos</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabla de Resultados de Consulta -->
+      <div class="results-card">
+        <div class="results-header">
+          <h2>Resultados de Impacto Ambiental</h2>
+          <span id="results-counter" class="pill-celeste">0 registros</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Ruta / Actividad</th>
+                <th>Indicador (<button type="button" class="inline-kw" data-kw="co2e">CO₂e</button>)</th>
+                <th><button type="button" class="inline-kw" data-kw="dano">Nivel de Daño</button></th>
+                <th>Comparativa Visual</th>
+              </tr>
+            </thead>
+            <tbody id="data-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL DE RESERVAS ACTIVAS (CONTROL Y LIBERTAD DEL USUARIO)
+  ========================================================== -->
+  <div id="reservations-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-res-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-res-title">Mis Reservas Activas</h2>
+        <button type="button" id="btn-close-reservations" class="btn-link-subtle" aria-label="Cerrar ventana">Cerrar ✕</button>
+      </div>
+      <p class="modal-subtitle">Puedes modificar el horario o cancelar cualquiera de tus reservas en cualquier momento.</p>
+      <div id="reservations-list" class="reservations-list"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PARA EDITAR NOMBRE DE LA EMPRESA / INICIATIVA
+  ========================================================== -->
+  <div id="brand-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-brand-title" hidden>
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h2 id="modal-brand-title">Nombre de la Iniciativa</h2>
+        <button type="button" id="btn-close-brand" class="btn-link-subtle">Cerrar ✕</button>
+      </div>
+      <form id="form-brand-name" novalidate>
+        <div class="field-group" id="fg-brand-input">
+          <label for="input-brand-name">Ingresa el nombre de la empresa o programa *</label>
+          <input type="text" id="input-brand-name" placeholder="Ej. EcoCampus UNMSM" required />
+          <span class="error-text" id="err-brand-name"></span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-green">Guardar nombre</button>
+          <button type="button" id="btn-cancel-brand" class="btn-outline">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
